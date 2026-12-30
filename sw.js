@@ -1,4 +1,4 @@
-const VERSION = "rawda-4925fcbb4b";
+const VERSION = "rawda-51bd9e7148";
 const FICHIERS = ["./","index.html","verrou.js","coffre.bin","manifest.webmanifest","icons/icon-180.png","icons/icon-192.png","icons/icon-512.png"];
 self.addEventListener("install", e => e.waitUntil(caches.open(VERSION).then(c => c.addAll(FICHIERS.map(f => new Request(f, { cache: "reload" })))).then(() => self.skipWaiting())));
 self.addEventListener("activate", e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith("rawda-") && k !== VERSION).map(k => caches.delete(k)))).then(() => self.clients.claim())));
